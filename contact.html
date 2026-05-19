@@ -74,7 +74,7 @@
                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.6;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
                    <div>
                       <div class="text-sans" style="font-size: 0.8rem; opacity: 0.5; margin-bottom: 0.3rem;">Email</div>
-                      <div class="text-sans" style="font-size: 1rem;">hello@ceahomespray.com</div>
+                      <div class="text-sans" style="font-size: 1rem;">001MrMohammd@highlight-marketing.net</div>
                    </div>
                 </div>
                 <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
@@ -102,19 +102,20 @@
              </div>
           </div>
 
-          <!-- Right Form -->
-          <div class="reveal-up contact-glass-form md-w-full" style="flex: 1; max-width: 650px;">
-             <form style="display: flex; flex-direction: column; gap: 2rem;">
-                <div style="display: flex; gap: 1.5rem;" class="md-flex-col">
-                   <input type="text" class="contact-input" placeholder="Your Name" />
-                   <input type="email" class="contact-input" placeholder="Email Address" />
-                </div>
-                <textarea class="contact-input" placeholder="Message" style="min-height: 250px; resize: none;"></textarea>
-                <button type="submit" class="btn" style="align-self: flex-start; border-radius: 2.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #EFECE1; padding: 1.2rem 2.8rem; text-transform:none; font-size: 1rem; display: flex; align-items: center; gap: 1rem;">
-                   Send Message &nbsp; &rarr;
-                </button>
-             </form>
-          </div>
+           <!-- Right Form -->
+           <div class="reveal-up contact-glass-form md-w-full" style="flex: 1; max-width: 650px;">
+              <form id="contact-form" style="display: flex; flex-direction: column; gap: 2rem;">
+                 <div style="display: flex; gap: 1.5rem;" class="md-flex-col">
+                    <input type="text" id="contact-name" name="name" class="contact-input" placeholder="Your Name" required />
+                    <input type="email" id="contact-email" name="email" class="contact-input" placeholder="Email Address" required />
+                 </div>
+                 <textarea id="contact-message" name="message" class="contact-input" placeholder="Message" style="min-height: 250px; resize: none;" required></textarea>
+                 <button type="submit" id="contact-submit" class="btn" style="align-self: flex-start; border-radius: 2.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #EFECE1; padding: 1.2rem 2.8rem; text-transform:none; font-size: 1rem; display: flex; align-items: center; gap: 1rem;">
+                    Send Message &nbsp; &rarr;
+                 </button>
+                 <div id="contact-status" class="text-sans" style="margin-top: 1rem; font-size: 0.95rem; display: none; padding: 1rem; border-radius: 0.5rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);"></div>
+              </form>
+           </div>
 
        </div>
     </section>

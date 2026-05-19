@@ -1,4 +1,4 @@
-import{t as e}from"./main-RSUhZmZO.js";/* empty css              */var t=JSON.parse(localStorage.getItem(`cea_cart`))||[];t.length===0&&(window.location.href=`products.html`);var n=document.getElementById(`checkout-items`),r=0;n.innerHTML=t.map(e=>(r+=e.price*e.quantity,`
+import{t as e}from"./main-eI3Og2aK.js";/* empty css              */var t=JSON.parse(localStorage.getItem(`cea_cart`))||[];t.length===0&&(window.location.href=`products.html`);var n=document.getElementById(`checkout-items`),r=0;n.innerHTML=t.map(e=>(r+=e.price*e.quantity,`
         <div class="flex" style="gap:1rem; align-items:center;">
            <div style="width:50px; height:60px; border-radius:8px; overflow:hidden; background:#eee; flex-shrink:0;">
              <img src="${e.image}" style="width:100%; height:100%; object-fit:cover;">

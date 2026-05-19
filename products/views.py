@@ -164,3 +164,24 @@ def stripe_webhook(request):
             )
 
     return HttpResponse(status=200)
+
+@csrf_exempt
+def submit_contact(request):
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            name = data.get('name', '').strip()
+            email = data.get('email', '').strip()
+            message = data.get('message', '').strip()
+
+            if not name or not email or not message:
+                return JsonResponse({'error': 'All fields are mandatory.'}, status=400)
+
+            # Send Email
+            from .email_utils import send_contact_email
+            send_contact_email(name, email, message)
+
+            return JsonResponse({'success': 'Your message has been sent successfully!'})
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=400)
+    return JsonResponse({'error': 'Method not allowed'}, status=405)

@@ -5,7 +5,8 @@ from django.conf.urls.static import static
 from products.views import (
     HomeView, CollectionView, StoryView, 
     SustainabilityView, ContactView, ProductDetailView, CheckoutView,
-    SuccessView, CancelView, create_checkout_session, stripe_webhook
+    SuccessView, CancelView, create_checkout_session, stripe_webhook,
+    submit_contact
 )
 
 urlpatterns = [
@@ -26,6 +27,7 @@ urlpatterns = [
     
     path('contact.html', ContactView.as_view(), name='contact'),
     path('contact/', ContactView.as_view()),
+    path('submit-contact/', submit_contact, name='submit_contact'),
     
     path('product-detail.html', ProductDetailView.as_view(), name='product_detail'),
     

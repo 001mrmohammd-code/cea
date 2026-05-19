@@ -209,3 +209,65 @@ function initPageAnimations() {
      });
   }
 }
+
+// --- AJAX Contact Form Submission ---
+document.addEventListener('DOMContentLoaded', () => {
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const submitBtn = document.getElementById('contact-submit');
+      const statusDiv = document.getElementById('contact-status');
+
+      if (!name || !email || !message) {
+        statusDiv.style.display = 'block';
+        statusDiv.style.color = '#E07A5F'; // Soft coral red
+        statusDiv.innerHTML = 'All fields are mandatory.';
+        return;
+      }
+
+      // Disable inputs and button
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending message...';
+      statusDiv.style.display = 'block';
+      statusDiv.style.color = '#EFECE1';
+      statusDiv.style.borderColor = 'rgba(255,255,255,0.1)';
+      statusDiv.innerHTML = 'Connecting to server...';
+
+      try {
+        const response = await fetch('/submit-contact/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name, email, message })
+        });
+        
+        const data = await response.json();
+
+        if (response.ok) {
+          statusDiv.style.color = '#A3B18A'; // Soft sage green
+          statusDiv.style.borderColor = 'rgba(163, 177, 138, 0.2)';
+          statusDiv.innerHTML = 'Thank you! Your message has been sent successfully.';
+          contactForm.reset();
+        } else {
+          statusDiv.style.color = '#E07A5F';
+          statusDiv.style.borderColor = 'rgba(224, 122, 95, 0.2)';
+          statusDiv.innerHTML = data.error || 'An error occurred. Please try again.';
+        }
+      } catch (error) {
+        console.error('Error submitting contact form:', error);
+        statusDiv.style.color = '#E07A5F';
+        statusDiv.style.borderColor = 'rgba(224, 122, 95, 0.2)';
+        statusDiv.innerHTML = 'A network error occurred. Please check your connection and try again.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send Message &nbsp; &rarr;';
+      }
+    });
+  }
+});
